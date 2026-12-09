@@ -46,8 +46,9 @@ never sees the token. The app calls `/api/admin/me` on load to restore the
 session and returns to the login screen on any `401`. All requests send
 `X-Requested-With: XMLHttpRequest` (required by the backend CSRF check).
 
-In production, serve `dist/` from the same site as the API (e.g. a reverse proxy
-routing `/api` to the backend) so the cookie remains first-party.
+In production, `vercel.json` forwards `/api` to the Render licensing API so the
+browser still calls the dashboard host and the session cookie stays first-party.
+Redeploy the dashboard after changing that file.
 
 ## Layout
 
